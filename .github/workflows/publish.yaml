@@ -32,7 +32,7 @@ jobs:
         role-to-assume: arn:aws:iam::931788537711:role/github-actions
     - name: Create and publish release from staging bucket
       run: |
-        gh release create --repo ${{ github.repository }} ${{ github.event.inputs.release_version }} --notes ""
+        gh release create --repo ${{ github.repository }} ${{ github.event.inputs.release_version }} --title "Immuta Trino plugin ${{ github.event.inputs.release_version }}" --notes "Immuta plugin for Trino ${{ github.event.inputs.release_version }}."
         set -x
         aws s3 cp s3://${{ github.event.inputs.artifact_bucket }}/trino/${{ github.event.inputs.release_version }}/immuta-trino-${{ github.event.inputs.release_version }}.tar.gz .
         aws s3 cp s3://${{ github.event.inputs.artifact_bucket }}/trino/${{ github.event.inputs.release_version }}/immuta-trino-${{ github.event.inputs.release_version }}.tar.gz.sha256 .
